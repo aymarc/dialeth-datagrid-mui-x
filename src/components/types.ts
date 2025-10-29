@@ -1,6 +1,5 @@
-import type { GridColDef } from "@mui/x-data-grid";
+import type { GridColDef as MuiGridColDef } from "@mui/x-data-grid";
 import { JSX } from "react/jsx-runtime";
-
 export const FETCH_MODE = {
   GET: "get",
 
@@ -34,7 +33,7 @@ export type FilterPayload = {
 export type FilterPayloadDef = FilterPayload | URLSearchParams;
 
 export type CustomDataGridDef = {
-  columns: GridColDef[];
+  columns: MuiGridColDef[];
 
   externalLoading?: Boolean;
 
@@ -62,3 +61,21 @@ export type CustomDataGridDef = {
 
   fetchMode?: (typeof FETCH_MODE)[keyof typeof FETCH_MODE];
 };
+
+export interface XtendedMuiGridToolbarProps {
+  columns: CustomDataGridDef["columns"];
+  filterMap: CustomDataGridDef["filterMap"];
+  csvExportUrl: CustomDataGridDef["csvExportUrl"];
+  excelExportUrl: CustomDataGridDef["excelExportUrl"];
+  exportFileName: CustomDataGridDef["exportFileName"];
+  handleExport: CustomDataGridDef["handleExport"];
+  externalLoading: CustomDataGridDef["externalLoading"];
+  filterModel: any; // TODO: Use a more specific type for filterModel
+  setFilterModel: React.Dispatch<React.SetStateAction<any>>;
+  emitOnFilterModelChange: (filterModel: any) => void;
+  retrievePayload: () => FilterPayloadDef;
+  defaultFilter: CustomDataGridDef["defaultFilter"];
+  fetchMode?: (typeof FETCH_MODE)[keyof typeof FETCH_MODE];
+}
+
+export type { MuiGridColDef as GridColDef };
